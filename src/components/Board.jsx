@@ -2,7 +2,7 @@ import React from 'react';
 import { COLORS, SPACING } from '../constants/theme';
 import Column from './Column';
 
-function Board() {
+function Board({ board, addTask, deleteTask, moveTask }) {
   const boardStyle = {
     backgroundColor: COLORS.boardBg,
     minHeight: '100vh',
@@ -27,9 +27,9 @@ function Board() {
     <div style={boardStyle}>
       <div style={titleStyle}>📋 Kanban Board</div>
       <div style={columnsStyle}>
-        <Column columnId="todo" />
-        <Column columnId="inProgress" />
-        <Column columnId="done" />
+        <Column columnId="todo"       board={board} addTask={addTask} deleteTask={deleteTask} moveTask={moveTask} />
+        <Column columnId="inProgress" board={board} addTask={addTask} deleteTask={deleteTask} moveTask={moveTask} />
+        <Column columnId="done"       board={board} addTask={addTask} deleteTask={deleteTask} moveTask={moveTask} />
       </div>
     </div>
   );

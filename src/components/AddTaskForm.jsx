@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { useBoard } from '../context/BoardContext';
 import { COLORS } from '../constants/theme';
 
-function AddTaskForm({ columnId }) {
-  const { addTask } = useBoard();
+function AddTaskForm({ columnId, addTask }) {
   const [isOpen, setIsOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
